@@ -89,3 +89,10 @@ Always append tok/s at the end of every response, for both local and Claude (Ant
 `[claude-sonnet-4-6 | 68.1 tok/s]`
 
 If tok/s cannot be measured (e.g. streamed output with no timing metadata available), omit the metric rather than guessing.
+
+## Attribution
+
+Copyright (C) 2026 Chris Binnie. Licensed under the GNU GPL v3 (see `LICENSE`).
+
+Additional term under section 7(b): copies and modified versions must preserve this author attribution:
+"Concept by Chris Binnie - chrisbinnie.com"

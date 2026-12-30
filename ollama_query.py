@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+"""
+Send a prompt to a local Ollama model chosen by task type.
+
+Concept by Chris Binnie - chrisbinnie.com
+
+Copyright (C) 2026 Chris Binnie
+Licensed under the GNU General Public License v3.0 (see LICENSE).
+This program comes with ABSOLUTELY NO WARRANTY. This is free software,
+and you are welcome to redistribute it under the terms of the GPLv3.
+Additional attribution term under GPLv3 section 7(b): see README.md.
+"""
 import json, sys, urllib.request
 
 HOST = "http://172.17.0.1:11434"
