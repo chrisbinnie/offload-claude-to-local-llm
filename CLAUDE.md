@@ -8,10 +8,12 @@ Minimise Claude token usage by delegating appropriate tasks to local LLMs via Ol
 ## Preferred Models by Task
 | Task | Model | Reason |
 |------|-------|--------|
-| General knowledge / research | `gemma4:e4b` | Fine-tuned gemma4:e4b; ~33s with concise system prompt override (was 54s verbose) |
+| General knowledge / research | `gemma4:e4b` | ~33s with concise system prompt override (was 54s verbose) |
 | Python / security scripting | `qwen2.5-coder:7b` | Benchmarked: cleaner code, proper library usage, faster than gemma4:e4b on coding tasks |
-| Quick / fast utility queries | `gemma4:e2b` | 34 tok/s, fine-tuned gemma4:e2b; faster and more accurate than llama3.2:3b for utility tasks |
+| Quick / fast utility queries | `gemma4:e2b` | 34 tok/s; faster and more accurate than llama3.2:3b for utility tasks |
 | Step-by-step reasoning / math | `deepseek-r1:7b` | Strong reasoning/chain-of-thought; ~4.7GB, fits in 8GB VRAM; replaces phi4-mini-reasoning |
+
+Speeds involving `gemma4` were measured on customised versions of those models, so the stock versions may differ.
 
 ## All Available Models
 - `qwen2.5-coder:7b` — coding, tool use, code review
@@ -20,7 +22,7 @@ Minimise Claude token usage by delegating appropriate tasks to local LLMs via Ol
 - `deepseek-r1:7b` — step-by-step reasoning/chain-of-thought; ~4.7GB, fits in 8GB VRAM
 - `gemma3:12b` — strong general purpose
 - `gemma3:4b` — lightweight general tasks
-- `gemma4:e4b` / `gemma4:e2b` — experimental/aggressive quants, lower quality
+- `gemma4:e4b` / `gemma4:e2b` — general knowledge (e4b) and quick utility tasks (e2b)
 - `llama3.1:8b-instruct-q5_K_M` / `llama3.1:8b-instruct-q4_K_M` — instruction following
 - `llama3.2:3b` / `llama3.2:1b` — very fast, simple tasks only
 - `mistral:7b-instruct-q5_K_M` / `mistral:7b-instruct-q4_K_M` / `mistral:7b-instruct` — instruction tasks
@@ -28,8 +30,6 @@ Minimise Claude token usage by delegating appropriate tasks to local LLMs via Ol
 - `mistral-small:22b` — avoid: runs mostly in CPU RAM on 8GB GPU, slow
 - `gemma2:9b` — general purpose
 - `falcon3:7b` — general purpose
-- `gemma4:e2b` — fine-tuned gemma4:e2b; coding+chat, speed-first, no thinking, 4K ctx, 1024 token cap; 34 tok/s; accuracy limited at 2b scale
-- `gemma4:e4b` — fine-tuned gemma4:e4b; expert software engineer system prompt, 8K ctx, unlimited output; ~21 tok/s; preferred for general knowledge
 
 ## When to Delegate
 Delegate to a local model using `curl http://172.17.0.1:11434/api/generate` when the task is:
