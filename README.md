@@ -46,6 +46,13 @@ Keep in Claude when the task requires:
 - Final decisions on architecture or security
 - Tasks where errors are costly or hard to detect
 
+## Quick Start
+```bash
+python3 ollama_query.py --list
+python3 ollama_query.py code "Write a port scanner in Python"
+```
+Change `HOST` in the script if your Ollama isn't at `172.17.0.1:11434`.
+
 ## How to Call
 ```bash
 curl -s http://172.17.0.1:11434/api/generate -d '{
@@ -91,6 +98,8 @@ Always append tok/s at the end of every response, for both local and Claude (Ant
 If tok/s cannot be measured (e.g. streamed output with no timing metadata available), omit the metric rather than guessing.
 
 ## Attribution
+
+Provided "as is", without warranty. Check local LLM output before relying on it.
 
 Copyright (C) 2026 Chris Binnie. Licensed under the GNU GPL v3 (see `LICENSE`).
 
